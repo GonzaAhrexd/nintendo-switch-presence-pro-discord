@@ -121,6 +121,7 @@
   { "name": "The Legend of Zelda: Echoes of Wisdom", "img": "zeldaechoes", "franchise": "Zelda", "console": "sw1" },
   { "name": "The Legend of Zelda: Link's Awakening", "img": "linksawake", "franchise": "Zelda", "console": "sw1" },
   { "name": "The Legend of Zelda: Skyward Sword HD", "img": "skyward", "franchise": "Zelda", "console": "sw1" },
+  { "name": "The Legend of Zelda: Ocarina of Time", "img": "oot", "franchise": "Zelda", "console": "sw2" },
 
   { "name": "Minecraft", "img": "minecraft", "franchise": "Minecraft", "console": "sw1" },
   { "name": "Minecraft Dungeons", "img": "minecraftdungeons", "franchise": "Minecraft", "console": "sw1" },
