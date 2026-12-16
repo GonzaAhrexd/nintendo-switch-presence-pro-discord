@@ -1,49 +1,69 @@
-use gpui::{prelude::*, *};
+use crate::features::games::{ self, Game };
+use crate::features::presence::Presence;
+use gpui::{ prelude::*, * };
 
 pub struct Root {
-    tab: usize,
+  pub(crate) tab: usize,
+  pub(crate) games: Vec<Game>,
+  pub(crate) presence: Option<Presence>,
 }
 
 impl Root {
-    pub fn new() -> Self {
-        Self { tab: 0 }
+  pub fn new() -> Self {
+    let mut presence = Presence::connect().ok();
+    if let Some(p) = &mut presence {
+      let _ = p.set("Home", "Idle", "switch");
     }
+    Self { tab: 0, games: games::load(), presence }
+  }
 }
 
 impl Render for Root {
-    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let labels = ["All Games", "Favorites", "Settings"];
+  fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    let labels = ["All Games", "Favorites", "Settings"];
 
-        let nav = div()
-            .flex()
-            .justify_center()
-            .gap_2()
-            .p_2()
-            .bg(rgb(0x7f1d1d))
-            .children(labels.iter().enumerate().map(|(i, l)| {
-                div()
-                    .id(("tab", i))
-                    .px_4()
-                    .py_2()
-                    .rounded_md()
-                    .cursor_pointer()
-                    .text_color(rgb(0xe4e4e7))
-                    .when(self.tab == i, |d| d.bg(rgb(0x991b1b)))
-                    .hover(|d| d.bg(rgb(0x991b1b)))
-                    .on_click(cx.listener(move |this, _, _, cx| {
-                        this.tab = i;
-                        cx.notify();
-                    }))
-                    .child(*l)
-            }));
+    let nav = div()
+      .flex()
+      .justify_center()
+      .gap_2()
+      .p_2()
+      .bg(rgb(0x7f1d1d))
+      .children(
+        labels
+          .iter()
+          .enumerate()
+          .map(|(i, l)| {
+            div()
+              .id(("tab", i))
+              .px_4()
+              .py_2()
+              .rounded_md()
+              .cursor_pointer()
+              .text_color(rgb(0xe4e4e7))
+              .when(self.tab == i, |d| d.bg(rgb(0x991b1b)))
+              .hover(|d| d.bg(rgb(0x991b1b)))
+              .on_click(
+                cx.listener(move |this, _, _, cx| {
+                  this.tab = i;
+                  cx.notify();
+                })
+              )
+              .child(*l)
+          })
+      );
 
-        div()
-            .flex()
-            .flex_col()
-            .size_full()
-            .bg(rgb(0x030712))
-            .text_color(rgb(0xffffff))
-            .child(nav)
-            .child(div().flex_1().p_6().child(format!("Tab activa: {}", labels[self.tab])))
-    }
+    let body = match self.tab {
+      0 => self.grid(self.games.iter().collect(), cx).into_any_element(),
+      _ => div().p_6().child(format!("Tab activa: {}", labels[self.tab])).into_any_element(),
+    };
+
+    div()
+      .flex()
+      .flex_col()
+      .size_full()
+      .bg(rgb(0x030712))
+      .text_color(rgb(0xffffff))
+      .child(nav)
+      .child(div().flex_1().overflow_hidden().child(body))
+  }
 }

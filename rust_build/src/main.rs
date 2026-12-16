@@ -1,3 +1,4 @@
+mod features;
 mod root;
 
 use gpui::*;
