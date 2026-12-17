@@ -9,5 +9,5 @@ pub struct Game {
 }
 
 pub fn load() -> Vec<Game> {
-    serde_json::from_str(include_str!("../../../games.json")).unwrap()
+    serde_json::from_str(include_str!("../../../../games.json")).unwrap()
 }
