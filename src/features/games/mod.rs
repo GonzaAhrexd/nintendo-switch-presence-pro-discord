@@ -1,5 +1,4 @@
-pub mod models;
 mod components;
+pub mod models;
 
-pub use models::{ load, Game };
-
+pub use models::{Game, load};

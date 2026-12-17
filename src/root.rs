@@ -1,8 +1,8 @@
-use crate::features::games::{ self, Game };
+use crate::features::games::{self, Game};
 use crate::features::presence::Presence;
 use crate::shared::store::Store;
 
-use gpui::{ prelude::*, * };
+use gpui::{prelude::*, *};
 
 pub struct Root {
     pub(crate) tab: usize,
@@ -17,7 +17,12 @@ impl Root {
         if let Some(p) = &mut presence {
             let _ = p.set("Home", "Idle", "switch");
         }
-        Self { tab: 0, games: games::load(), presence, store: Store::load() }
+        Self {
+            tab: 0,
+            games: games::load(),
+            presence,
+            store: Store::load(),
+        }
     }
 }
 
@@ -31,44 +36,41 @@ impl Render for Root {
             .gap_2()
             .p_2()
             .bg(rgb(0x7f1d1d))
-            .children(
-                labels
-                    .iter()
-                    .enumerate()
-                    .map(|(i, l)| {
-                        div()
-                            .id(("tab", i))
-                            .px_4()
-                            .py_2()
-                            .rounded_md()
-                            .cursor_pointer()
-                            .text_color(rgb(0xe4e4e7))
-                            .when(self.tab == i, |d| d.bg(rgb(0x991b1b)))
-                            .hover(|d| d.bg(rgb(0x991b1b)))
-                            .on_click(
-                                cx.listener(move |this, _, _, cx| {
-                                    this.tab = i;
-                                    cx.notify();
-                                })
-                            )
-                            .child(*l)
-                    })
-            );
+            .children(labels.iter().enumerate().map(|(i, l)| {
+                div()
+                    .id(("tab", i))
+                    .px_4()
+                    .py_2()
+                    .rounded_md()
+                    .cursor_pointer()
+                    .text_color(rgb(0xe4e4e7))
+                    .when(self.tab == i, |d| d.bg(rgb(0x991b1b)))
+                    .hover(|d| d.bg(rgb(0x991b1b)))
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        this.tab = i;
+                        cx.notify();
+                    }))
+                    .child(*l)
+            }));
 
         let body = match self.tab {
-            0 => self.grid("All Games", self.games.iter().collect(), cx).into_any_element(),
-            1 =>
-                self
-                    .grid(
-                        "Favorites",
-                        self.games
-                            .iter()
-                            .filter(|g| self.store.favorites.contains(&g.name))
-                            .collect(),
-                        cx
-                    )
-                    .into_any_element(),
-            _ => div().p_6().child(format!("Tab activa: {}", labels[self.tab])).into_any_element(),
+            0 => self
+                .grid("All Games", self.games.iter().collect(), cx)
+                .into_any_element(),
+            1 => self
+                .grid(
+                    "Favorites",
+                    self.games
+                        .iter()
+                        .filter(|g| self.store.favorites.contains(&g.name))
+                        .collect(),
+                    cx,
+                )
+                .into_any_element(),
+            _ => div()
+                .p_6()
+                .child(format!("Tab activa: {}", labels[self.tab]))
+                .into_any_element(),
         };
 
         div()

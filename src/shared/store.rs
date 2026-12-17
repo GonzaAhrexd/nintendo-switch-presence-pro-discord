@@ -1,5 +1,5 @@
-use serde::{ Deserialize, Serialize };
-use std::{ fs, path::PathBuf };
+use serde::{Deserialize, Serialize};
+use std::{fs, path::PathBuf};
 
 #[derive(Serialize, Deserialize, Default)]
 #[serde(default)]
@@ -8,7 +8,10 @@ pub struct Store {
 }
 
 fn path() -> PathBuf {
-    dirs::config_dir().unwrap().join("nintendo-switch-presence-pro").join("store.json")
+    dirs::config_dir()
+        .unwrap()
+        .join("nintendo-switch-presence-pro")
+        .join("store.json")
 }
 
 impl Store {

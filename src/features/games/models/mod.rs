@@ -1,3 +1,3 @@
 mod model;
 
-pub use model::{ load, Game };
+pub use model::{Game, load};
