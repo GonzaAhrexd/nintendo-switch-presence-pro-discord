@@ -1,4 +1,5 @@
 mod features;
+mod shared;
 mod root;
 
 use gpui::*;
