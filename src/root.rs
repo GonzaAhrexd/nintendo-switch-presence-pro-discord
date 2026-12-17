@@ -56,10 +56,11 @@ impl Render for Root {
             );
 
         let body = match self.tab {
-            0 => self.grid(self.games.iter().collect(), cx).into_any_element(),
+            0 => self.grid("All Games", self.games.iter().collect(), cx).into_any_element(),
             1 =>
                 self
                     .grid(
+                        "Favorites",
                         self.games
                             .iter()
                             .filter(|g| self.store.favorites.contains(&g.name))
