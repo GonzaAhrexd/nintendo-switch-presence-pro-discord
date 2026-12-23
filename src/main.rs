@@ -8,6 +8,8 @@ use root::Root;
 
 fn main() {
     gpui_platform::application().run(|cx: &mut App| {
+        shared::components::input::init(cx);
+
         let options = WindowOptions {
             window_bounds: Some(WindowBounds::Maximized(Bounds::centered(
                 None,
@@ -20,7 +22,7 @@ fn main() {
             }),
             ..Default::default()
         };
-        cx.open_window(options, |_, cx| cx.new(|_| Root::new()))
+        cx.open_window(options, |_, cx| cx.new(|cx| Root::new(cx)))
             .detach_and_log_err(cx);
         cx.activate(true);
     });

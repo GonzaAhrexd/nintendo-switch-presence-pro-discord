@@ -2,6 +2,7 @@ use crate::features::games::{self, Game};
 use crate::features::presence::Presence;
 use crate::shared::store::Store;
 
+use crate::shared::components::input::InputState;
 use gpui::{prelude::*, *};
 
 pub struct Root {
@@ -9,19 +10,25 @@ pub struct Root {
     pub(crate) games: Vec<Game>,
     pub(crate) presence: Option<Presence>,
     pub(crate) store: Store,
+    pub(crate) search_input: Entity<InputState>,
 }
 
 impl Root {
-    pub fn new() -> Self {
+    pub fn new(cx: &mut Context<Self>) -> Self {
         let mut presence = Presence::connect().ok();
         if let Some(p) = &mut presence {
             let _ = p.set("Home", "Idle", "switch");
         }
+
+        let search_input = cx.new(|cx| InputState::new("Search game...", cx));
+        cx.observe(&search_input, |_, _, cx| cx.notify()).detach();
+
         Self {
             tab: 0,
             games: games::load(),
             presence,
             store: Store::load(),
+            search_input,
         }
     }
 }
