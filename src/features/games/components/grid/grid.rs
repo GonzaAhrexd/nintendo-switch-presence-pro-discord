@@ -11,18 +11,46 @@ impl Root {
     pub(crate) fn grid(
         &self,
         title: &str,
-        games: Vec<&Game>,
+        mut games: Vec<&Game>,
         cx: &mut Context<Self>,
     ) -> impl IntoElement {
         let query = self.search_input.read(cx).value().to_lowercase();
+
+        games.sort_by_cached_key(|game| game.name.to_lowercase());
+        if !self.sort_asc {
+            games.reverse();
+        }
+
         let games = games
             .into_iter()
             .filter(|game| game.name.to_lowercase().contains(&query));
 
+        let sort_button = div()
+            .id("sort")
+            .px_4()
+            .py_2()
+            .rounded_full()
+            .bg(rgb(0x27272a))
+            .text_sm()
+            .cursor_pointer()
+            .hover(|style| style.bg(rgb(0x3f3f46)))
+            .on_click(cx.listener(|this, _event, _window, cx| {
+                this.sort_asc = !this.sort_asc;
+                cx.notify();
+            }))
+            .child(if self.sort_asc { "A-Z ▲" } else { "Z-A ▼" });
+
         let header = div()
-            .text_2xl()
-            .font_weight(FontWeight::BOLD)
-            .child(title.to_string());
+            .flex()
+            .items_center()
+            .justify_between()
+            .child(
+                div()
+                    .text_2xl()
+                    .font_weight(FontWeight::BOLD)
+                    .child(title.to_string()),
+            )
+            .child(sort_button);
 
         let search_box = Input::new(&self.search_input)
             .w_full()

@@ -11,6 +11,7 @@ pub struct Root {
     pub(crate) presence: Option<Presence>,
     pub(crate) store: Store,
     pub(crate) search_input: Entity<InputState>,
+    pub(crate) sort_asc: bool,
 }
 
 impl Root {
@@ -29,6 +30,7 @@ impl Root {
             presence,
             store: Store::load(),
             search_input,
+            sort_asc: true,
         }
     }
 }
