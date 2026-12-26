@@ -7,11 +7,8 @@ use gpui::{prelude::*, *};
 
 use super::input::{Input, InputState};
 
-const PANEL_BG: u32 = 0x18181b;
-const PANEL_BORDER: u32 = 0x3f3f46;
-const SEARCH_BG: u32 = 0x27272a;
-const ITEM_HOVER: u32 = 0x27272a;
-const ITEM_SELECTED: u32 = 0x3f3f46;
+use crate::shared::theme::theme::Theme;
+
 const LIST_MAX_HEIGHT: f32 = 260.0;
 
 /// Estado del select (opciones, selección y buscador). Vive en una `Entity`.
@@ -143,6 +140,8 @@ impl Styled for Select {
 
 impl RenderOnce for Select {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
+        let theme = *cx.global::<Theme>();
+
         let state = self.state;
         let id = state.entity_id().as_u64() as usize;
 
@@ -187,9 +186,9 @@ impl RenderOnce for Select {
                     .text_sm()
                     .cursor_pointer()
                     .when(index == selected, |item| {
-                        item.bg(rgb(ITEM_SELECTED)).font_weight(FontWeight::BOLD)
+                        item.bg(theme.surface_hover).font_weight(FontWeight::BOLD)
                     })
-                    .hover(|item| item.bg(rgb(ITEM_HOVER)))
+                    .hover(|item| item.bg(theme.surface))
                     .on_click(
                         window.listener_for(&state, move |select, _: &ClickEvent, window, cx| {
                             select.choose(index, window, cx)
@@ -216,9 +215,9 @@ impl RenderOnce for Select {
                 .gap_2()
                 .p_2()
                 .rounded_lg()
-                .bg(rgb(PANEL_BG))
+                .bg(theme.panel)
                 .border_1()
-                .border_color(rgb(PANEL_BORDER))
+                .border_color(theme.border)
                 .shadow_lg()
                 .occlude()
                 .on_mouse_down_out(window.listener_for(&state, SelectState::on_mouse_down_out))
@@ -229,7 +228,7 @@ impl RenderOnce for Select {
                         .h(px(36.0))
                         .px_3()
                         .rounded_md()
-                        .bg(rgb(SEARCH_BG))
+                        .bg(theme.surface)
                         .text_sm(),
                 )
                 .child(list);

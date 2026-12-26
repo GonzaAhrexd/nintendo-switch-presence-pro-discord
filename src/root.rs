@@ -2,7 +2,8 @@ use crate::features::games::{self, Game};
 use crate::features::presence::Presence;
 use crate::shared::components::input::InputState;
 use crate::shared::components::select::SelectState;
-use crate::shared::store::{Store, System};
+use crate::shared::store::Store;
+use crate::shared::theme::theme::Theme;
 use gpui::{prelude::*, *};
 use std::collections::BTreeSet;
 
@@ -19,6 +20,7 @@ pub struct Root {
 impl Root {
     pub fn new(cx: &mut Context<Self>) -> Self {
         let store = Store::load();
+        cx.set_global(Theme::new(store.dark_mode));
         let presence = Presence::connect_home(store.system);
 
         let search_input = cx.new(|cx| InputState::new("Search game...", cx));
@@ -40,7 +42,7 @@ impl Root {
             tab: 0,
             games: games,
             presence,
-            store: Store::load(),
+            store,
             search_input,
             franchise_select,
             sort_asc: true,
@@ -50,6 +52,7 @@ impl Root {
 
 impl Render for Root {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = *cx.global::<Theme>();
         let labels = ["All Games", "Favorites", "Settings"];
 
         let nav = div()
@@ -57,7 +60,7 @@ impl Render for Root {
             .justify_center()
             .gap_2()
             .p_2()
-            .bg(rgb(0x7f1d1d))
+            .bg(theme.nav)
             .children(labels.iter().enumerate().map(|(i, l)| {
                 div()
                     .id(("tab", i))
@@ -66,8 +69,8 @@ impl Render for Root {
                     .rounded_md()
                     .cursor_pointer()
                     .text_color(rgb(0xe4e4e7))
-                    .when(self.tab == i, |d| d.bg(rgb(0x991b1b)))
-                    .hover(|d| d.bg(rgb(0x991b1b)))
+                    .when(self.tab == i, |d| d.bg(theme.nav_active))
+                    .hover(|d| d.bg(theme.nav_active))
                     .on_click(cx.listener(move |this, _, _, cx| {
                         this.tab = i;
                         cx.notify();
@@ -89,19 +92,15 @@ impl Render for Root {
                     cx,
                 )
                 .into_any_element(),
-            2 => self.settings(cx).into_any_element(),
-            _ => div()
-                .p_6()
-                .child(format!("Tab activa: {}", labels[self.tab]))
-                .into_any_element(),
+            _ => self.settings(cx).into_any_element(),
         };
 
         div()
             .flex()
             .flex_col()
             .size_full()
-            .bg(rgb(0x030712))
-            .text_color(rgb(0xffffff))
+            .bg(theme.page)
+            .text_color(theme.text)
             .child(nav)
             .child(div().flex_1().overflow_hidden().child(body))
     }

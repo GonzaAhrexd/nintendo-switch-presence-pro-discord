@@ -1,13 +1,10 @@
+use crate::shared::theme::theme::Theme;
 use gpui::{prelude::*, *};
 use std::{path::PathBuf, time::Instant};
-
 pub(crate) const CARD_WIDTH: f32 = 150.0;
 const IMAGE_HEIGHT: f32 = 112.0;
 const ZOOM_HOVER_SCALE: f32 = 1.1;
 const ZOOM_HOVER_DURATION_SECS: f32 = 0.35;
-
-const BACKGROUND_COLOR_GAME_CARD: u32 = 0x27272a;
-const BACKGROUND_COLOR_GAME_CARD_HOVER: u32 = 0x3f3f46;
 
 type ClickHandler = Box<dyn Fn(&ClickEvent, &mut Window, &mut App) + 'static>;
 
@@ -63,7 +60,6 @@ impl GameCard {
             on_fav: Box::new(|_event, _window, _cx| {}),
         }
     }
-
     pub(crate) fn on_select(
         mut self,
         handler: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static,
@@ -92,6 +88,7 @@ impl RenderOnce for GameCard {
             on_fav,
         } = self;
 
+        let theme = *cx.global::<Theme>();
         let hover_zoom = window.use_keyed_state(("zoom", card_id), cx, |_, _| HoverZoom::new());
         let reduce_motion = cx.reduce_motion();
         let (zoom_progress, is_animating) = hover_zoom.read(cx).current_progress(reduce_motion);
@@ -104,13 +101,13 @@ impl RenderOnce for GameCard {
             .relative()
             .w(px(CARD_WIDTH))
             .rounded_xl()
-            .bg(rgb(BACKGROUND_COLOR_GAME_CARD))
+            .bg(theme.surface)
             .child(
                 div()
                     .id(("game", card_id))
                     .cursor_pointer()
                     .rounded_xl()
-                    .hover(|style| style.bg(rgb(BACKGROUND_COLOR_GAME_CARD_HOVER)))
+                    .hover(|style| style.bg(theme.surface_hover))
                     .on_hover({
                         let hover_zoom = hover_zoom.clone();
                         move |is_hovered, _window, cx| {
@@ -158,7 +155,7 @@ impl RenderOnce for GameCard {
                     .right_2()
                     .px_2()
                     .rounded_full()
-                    .bg(rgba(0x00000088))
+                    .bg(theme.star_bg)
                     .cursor_pointer()
                     .hover(|style| style.text_color(rgb(0xfacc15)))
                     .text_color(if is_favorite {

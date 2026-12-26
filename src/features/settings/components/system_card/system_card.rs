@@ -1,3 +1,4 @@
+use crate::shared::theme::theme::Theme;
 use gpui::{prelude::*, *};
 use std::path::PathBuf;
 
@@ -40,7 +41,7 @@ impl SystemCard {
 }
 
 impl RenderOnce for SystemCard {
-    fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
+    fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let Self {
             id,
             title,
@@ -48,6 +49,8 @@ impl RenderOnce for SystemCard {
             selected,
             on_select,
         } = self;
+
+        let theme = *cx.global::<Theme>();
 
         div()
             .id(("system", id))
@@ -57,11 +60,11 @@ impl RenderOnce for SystemCard {
             .gap_3()
             .p_3()
             .rounded_xl()
-            .bg(rgb(BG))
+            .bg(theme.surface)
             .border_2()
             .border_color(rgb(if selected { BORDER_SELECTED } else { BORDER }))
             .cursor_pointer()
-            .hover(|card| card.bg(rgb(BG_HOVER)))
+            .hover(|card| card.bg(theme.surface_hover))
             .on_click(move |event, window, cx| on_select(event, window, cx))
             .child(
                 img(PathBuf::from(format!("public/systems/{image}.png")))

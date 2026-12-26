@@ -8,11 +8,22 @@ pub enum System {
     Switch2,
 }
 
-#[derive(Serialize, Deserialize, Default)]
+#[derive(Serialize, Deserialize)]
 #[serde(default)]
 pub struct Store {
     pub favorites: Vec<String>,
     pub system: System,
+    pub dark_mode: bool,
+}
+
+impl Default for Store {
+    fn default() -> Self {
+        Self {
+            favorites: Vec::new(),
+            system: System::default(),
+            dark_mode: true,
+        }
+    }
 }
 
 fn path() -> PathBuf {

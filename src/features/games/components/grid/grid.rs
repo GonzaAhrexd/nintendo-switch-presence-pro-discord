@@ -1,9 +1,9 @@
 use super::components::cards::{CARD_WIDTH, GameCard};
-use crate::features::games::Game;
-use crate::root::Root;
+use crate::{features::games::Game, root::Root};
 use crate::shared::components::input::Input;
 use crate::shared::components::select::Select;
 use crate::shared::store::System;
+use crate::shared::theme::theme::Theme;
 use gpui::{prelude::*, *};
 
 const GRID_GAP: f32 = 16.0;
@@ -16,6 +16,7 @@ impl Root {
         mut games: Vec<&Game>,
         cx: &mut Context<Self>,
     ) -> impl IntoElement {
+        let theme = *cx.global::<Theme>();
         let query = self.search_input.read(cx).value().to_lowercase();
         let franchise = {
             let select = self.franchise_select.read(cx);
@@ -40,10 +41,10 @@ impl Root {
             .px_4()
             .py_2()
             .rounded_full()
-            .bg(rgb(0x27272a))
+            .bg(theme.surface)
             .text_sm()
             .cursor_pointer()
-            .hover(|style| style.bg(rgb(0x3f3f46)))
+            .hover(|style| style.bg(theme.surface_hover))
             .on_click(cx.listener(|this, _event, _window, cx| {
                 this.sort_asc = !this.sort_asc;
                 cx.notify();
@@ -67,10 +68,10 @@ impl Root {
             .h(px(40.0))
             .px_3()
             .rounded_lg()
-            .bg(rgb(0x27272a))
+            .bg(theme.surface)
             .border_1()
-            .border_color(rgb(0x3f3f46))
-            .text_color(rgb(0xe4e4e7))
+            .border_color(theme.border)
+            .text_color(theme.text)
             .text_sm();
 
         let franchise_select = Select::new(&self.franchise_select)
@@ -78,10 +79,10 @@ impl Root {
             .h(px(40.0))
             .px_3()
             .rounded_lg()
-            .bg(rgb(0x27272a))
+            .bg(theme.surface)
             .border_1()
-            .border_color(rgb(0x3f3f46))
-            .text_color(rgb(0xe4e4e7))
+            .border_color(theme.border)
+            .text_color(theme.text)
             .text_sm();
 
         let filters = div()
