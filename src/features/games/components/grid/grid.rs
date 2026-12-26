@@ -2,6 +2,7 @@ use super::components::cards::{CARD_WIDTH, GameCard};
 use crate::features::games::Game;
 use crate::root::Root;
 use crate::shared::components::input::Input;
+use crate::shared::components::select::Select;
 use gpui::{prelude::*, *};
 
 const GRID_GAP: f32 = 16.0;
@@ -15,15 +16,21 @@ impl Root {
         cx: &mut Context<Self>,
     ) -> impl IntoElement {
         let query = self.search_input.read(cx).value().to_lowercase();
+        let franchise = {
+            let select = self.franchise_select.read(cx);
+            (select.selected_index() != 0).then(|| select.selected().to_string())
+        };
 
         games.sort_by_cached_key(|game| game.name.to_lowercase());
         if !self.sort_asc {
             games.reverse();
         }
-
-        let games = games
-            .into_iter()
-            .filter(|game| game.name.to_lowercase().contains(&query));
+        let games = games.into_iter().filter(|game| {
+            game.name.to_lowercase().contains(&query)
+                && franchise
+                    .as_deref()
+                    .is_none_or(|name| game.franchise == name)
+        });
 
         let sort_button = div()
             .id("sort")
@@ -53,7 +60,7 @@ impl Root {
             .child(sort_button);
 
         let search_box = Input::new(&self.search_input)
-            .w_full()
+            .flex_1()
             .h(px(40.0))
             .px_3()
             .rounded_lg()
@@ -62,6 +69,23 @@ impl Root {
             .border_color(rgb(0x3f3f46))
             .text_color(rgb(0xe4e4e7))
             .text_sm();
+
+        let franchise_select = Select::new(&self.franchise_select)
+            .flex_1()
+            .h(px(40.0))
+            .px_3()
+            .rounded_lg()
+            .bg(rgb(0x27272a))
+            .border_1()
+            .border_color(rgb(0x3f3f46))
+            .text_color(rgb(0xe4e4e7))
+            .text_sm();
+
+        let filters = div()
+            .flex()
+            .gap_4()
+            .child(search_box)
+            .child(franchise_select);
 
         let game_cards = div()
             .flex()
@@ -92,7 +116,7 @@ impl Root {
                     .flex_col()
                     .gap_4()
                     .child(header)
-                    .child(search_box)
+                    .child(filters)
                     .child(game_cards),
             ),
         )

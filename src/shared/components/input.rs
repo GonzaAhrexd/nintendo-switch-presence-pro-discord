@@ -79,6 +79,10 @@ impl InputState {
         &self.content
     }
 
+    /// Le da el foco al input.
+    pub fn focus(&self, window: &mut Window, cx: &mut App) {
+        window.focus(&self.focus_handle, cx);
+    }
     /// Borra el texto.
     pub fn clear(&mut self, window: &Window, cx: &mut Context<Self>) {
         self.content = "".into();

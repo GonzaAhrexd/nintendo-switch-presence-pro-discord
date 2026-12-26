@@ -30,7 +30,7 @@ impl Presence {
             Activity::new().details(details).state(state).assets(
                 Assets::new()
                     .large_image(IMG_URL.to_owned() + img + ".png")
-                    .large_text("Testing"),
+                    .large_text(details),
             ),
         )?)
     }

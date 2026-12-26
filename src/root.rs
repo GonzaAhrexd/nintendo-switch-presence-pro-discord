@@ -1,9 +1,10 @@
 use crate::features::games::{self, Game};
 use crate::features::presence::Presence;
-use crate::shared::store::Store;
-
 use crate::shared::components::input::InputState;
+use crate::shared::components::select::SelectState;
+use crate::shared::store::Store;
 use gpui::{prelude::*, *};
+use std::collections::BTreeSet;
 
 pub struct Root {
     pub(crate) tab: usize,
@@ -12,6 +13,7 @@ pub struct Root {
     pub(crate) store: Store,
     pub(crate) search_input: Entity<InputState>,
     pub(crate) sort_asc: bool,
+    pub(crate) franchise_select: Entity<SelectState>,
 }
 
 impl Root {
@@ -24,12 +26,25 @@ impl Root {
         let search_input = cx.new(|cx| InputState::new("Search game...", cx));
         cx.observe(&search_input, |_, _, cx| cx.notify()).detach();
 
+        let games = games::load();
+
+        let franchises: BTreeSet<&str> = games.iter().map(|game| game.franchise.as_str()).collect();
+        let options: Vec<SharedString> = std::iter::once("All")
+            .chain(franchises)
+            .map(|name| SharedString::from(name.to_string()))
+            .collect();
+
+        let franchise_select = cx.new(|cx| SelectState::new(options, "Search franchise...", cx));
+        cx.observe(&franchise_select, |_, _, cx| cx.notify())
+            .detach();
+
         Self {
             tab: 0,
-            games: games::load(),
+            games: games,
             presence,
             store: Store::load(),
             search_input,
+            franchise_select,
             sort_asc: true,
         }
     }
