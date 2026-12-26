@@ -32,7 +32,14 @@ impl Presence {
     /// Conecta con el id del sistema y deja la presencia en "Home / Idle".
     pub fn connect_home(system: System) -> Option<Self> {
         let mut presence = Self::connect(system).ok()?;
-        let _ = presence.set("Home", "Idle", "switch");
+        let _ = presence.set(
+            "Home",
+            "Idle",
+            match system {
+                System::Switch1 => "switch",
+                System::Switch2 => "switch2",
+            },
+        );
         Some(presence)
     }
 
@@ -49,7 +56,7 @@ impl Presence {
         Ok(self.0.set_activity(
             Activity::new().details(details).state(state).assets(
                 Assets::new()
-                    .large_image(IMG_URL.to_owned() + img + ".png")
+                    .large_image(IMG_URL.to_owned() + img + ".png?v=3")
                     .large_text(details),
             ),
         )?)

@@ -19,17 +19,7 @@ pub struct Root {
 impl Root {
     pub fn new(cx: &mut Context<Self>) -> Self {
         let store = Store::load();
-        let mut presence = Presence::connect_home(store.system);
-        if let Some(p) = &mut presence {
-            let _ = p.set(
-                "Home",
-                "Idle",
-                match store.system {
-                    System::Switch1 => "switch1",
-                    System::Switch2 => "switch2",
-                },
-            );
-        }
+        let presence = Presence::connect_home(store.system);
 
         let search_input = cx.new(|cx| InputState::new("Search game...", cx));
         cx.observe(&search_input, |_, _, cx| cx.notify()).detach();
