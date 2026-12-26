@@ -1,187 +1,992 @@
 [
-  { "name": "Home", "img": "switch", "franchise": "System", "console": "sw1" },
-  { "name": "Home", "img": "switch2", "franchise": "System", "console": "sw2" },
-
-  { "name": "Advance Wars 1+2 Re-Boot Camp", "img": "advwars", "franchise": "Advance Wars", "console": "sw1" },
-  { "name": "Animal Crossing: New Horizons", "img": "animalcrossing", "franchise": "Animal Crossing", "console": "sw1" },
-  { "name": "Arms", "img": "arms", "franchise": "ARMS", "console": "sw1" },
-  { "name": "Astral Chain", "img": "astral", "franchise": "Astral Chain", "console": "sw1" },
-
-  { "name": "Bayonetta", "img": "bayonet", "franchise": "Bayonetta", "console": "sw1" },
-  { "name": "Bayonetta 2", "img": "bayonet2", "franchise": "Bayonetta", "console": "sw1" },
-  { "name": "Bayonetta 3", "img": "bayonet3", "franchise": "Bayonetta", "console": "sw1" },
-  { "name": "Bayonetta Origins: Cereza and the Lost Demon", "img": "bayoneto", "franchise": "Bayonetta", "console": "sw1" },
-
-  { "name": "BOXBOY! + BOXGIRL!", "img": "boxboy", "franchise": "BoxBoy", "console": "sw1" },
-  { "name": "Cadence of Hyrule", "img": "cadencehyrule", "franchise": "Zelda", "console": "sw1" },
-  { "name": "Captain Toad: Treasure Tracker", "img": "captaintoad", "franchise": "Mario", "console": "sw1" },
-  { "name": "Clubhouse Games: 51 Worldwide Classics", "img": "clubhouse", "franchise": "Other", "console": "sw1" },
-  { "name": "Donkey Kong Country: Tropical Freeze", "img": "donkeykong", "franchise": "Donkey Kong", "console": "sw1" },
-  { "name": "Donkey Kong Country Returns HD", "img": "dkreturns", "franchise": "Donkey Kong", "console": "sw1" },
-  { "name": "Donkey Kong Bananza", "img": "dkbananza", "franchise": "Donkey Kong", "console": "sw2" },
-  { "name": "Dr. Kawashima's Brain Training", "img": "brainlet", "franchise": "Brain Training", "console": "sw1" },
-
-  { "name": "Fire Emblem Engage", "img": "feengage", "franchise": "Fire Emblem", "console": "sw1" },
-  { "name": "Fire Emblem: Three Houses", "img": "fe3h", "franchise": "Fire Emblem", "console": "sw1" },
-  { "name": "Fire Emblem Warriors", "img": "few", "franchise": "Fire Emblem", "console": "sw1" },
-  { "name": "Fire Emblem Warriors: Three Hopes", "img": "few3h", "franchise": "Fire Emblem", "console": "sw1" },
-
-  { "name": "Fitness Boxing", "img": "fitbox", "franchise": "Fitness Boxing", "console": "sw1" },
-  { "name": "Fitness Boxing 2: Rhythm & Exercise", "img": "fitbox2", "franchise": "Fitness Boxing", "console": "sw1" },
-  { "name": "Fitness Boxing 3: Your Personal Trainer", "img": "fitbox3", "franchise": "Fitness Boxing", "console": "sw1" },
-
-  { "name": "Hyrule Warriors: Age of Calamity", "img": "calamity", "franchise": "Zelda", "console": "sw1" },
-  { "name": "Hyrule Warriors: Definitive Edition", "img": "hyrulewar", "franchise": "Zelda", "console": "sw1" },
-  { "name": "Hyrule Warriors: Age of Imprisonment", "img": "hyruleimp", "franchise": "Zelda", "console": "sw2" },
-
-  { "name": "Kirby and the Forgotten Land", "img": "kirbycar", "franchise": "Kirby", "console": "sw1" },
-  { "name": "Kirby's Dream Buffet", "img": "dreambuffet", "franchise": "Kirby", "console": "sw1" },
-  { "name": "Kirby's Return to Dream Land ", "img": "kirbydreamland", "franchise": "Kirby", "console": "sw1" },
-  { "name": "Kirby Star Allies", "img": "kirbystar", "franchise": "Kirby", "console": "sw1" },
-  { "name": "Super Kirby Clash", "img": "kirbyclash", "franchise": "Kirby", "console": "sw1" },
-  { "name": "Kirby Air Riders", "img": "kirbyair", "franchise": "Kirby", "console": "sw1" },
-
-  { "name": "Luigi's Mansion 2", "img": "luigiman2", "franchise": "Mario", "console": "sw1" },
-  { "name": "Luigi's Mansion 3", "img": "luigiman3", "franchise": "Mario", "console": "sw1" },
-  { "name": "Mario & Luigi: Brothership", "img": "marioluigi", "franchise": "Mario", "console": "sw1" },
-  { "name": "Mario Kart 8 Deluxe", "img": "mk8d", "franchise": "Mario", "console": "sw1" },
-  { "name": "Mario Kart World", "img": "mkworld", "franchise": "Mario", "console": "sw2" },
-  { "name": "Mario Party Superstars", "img": "mpartyss", "franchise": "Mario", "console": "sw1" },
-  { "name": "Mario Strikers Battle League", "img": "mariostrikers", "franchise": "Mario", "console": "sw1" },
-  { "name": "Mario Tennis Aces", "img": "mariotennis", "franchise": "Mario", "console": "sw1" },
-  { "name": "New Super Mario Bros. U Deluxe", "img": "nsmbud", "franchise": "Mario", "console": "sw1" },
-  { "name": "Paper Mario: The Origami King", "img": "origami", "franchise": "Mario", "console": "sw1" },
-  { "name": "Paper Mario: The Thousand-Year Door", "img": "pmtyd", "franchise": "Mario", "console": "sw1" },
-  { "name": "Super Mario 3D All-Stars", "img": "allstars", "franchise": "Mario", "console": "sw1" },
-  { "name": "Super Mario 3D World + Bowser's Fury", "img": "bowserfury", "franchise": "Mario", "console": "sw1" },
-  { "name": "Super Mario Bros. Wonder", "img": "mariowonder", "franchise": "Mario", "console": "sw1" },
-  { "name": "Super Mario Maker 2", "img": "sm2", "franchise": "Mario", "console": "sw1" },
-  { "name": "Super Mario Odyssey", "img": "smo", "franchise": "Mario", "console": "sw1" },
-  { "name": "Super Mario Party", "img": "smp", "franchise": "Mario", "console": "sw1" },
-  { "name": "Super Mario Party Jamboree", "img": "smpj", "franchise": "Mario", "console": "sw1" },
-  { "name": "Mario VS Donkey Kong", "img": "mvsdk", "franchise": "Mario", "console": "sw1" },
-
-  { "name": "Metroid Dread", "img": "metroiddrd", "franchise": "Metroid", "console": "sw1" },
-  { "name": "Metroid Prime Remastered", "img": "primeremastered", "franchise": "Metroid", "console": "sw1" },
-
-  { "name": "Miitopia", "img": "miitopia", "franchise": "Mii", "console": "sw1" },
-  { "name": "Nintendo Switch Sports", "img": "switchsports", "franchise": "Sports", "console": "sw1" },
-  { "name": "Part Time UFO", "img": "ptufo", "franchise": "Other", "console": "sw1" },
-  { "name": "Drag x Drive", "img": "dragxdrive", "franchise": "Other", "console": "sw2" },
-
-  { "name": "Pikmin 1", "img": "pikmin1", "franchise": "Pikmin", "console": "sw1" },
-  { "name": "Pikmin2", "img": "pikmin2", "franchise": "Pikmin", "console": "sw1" },
-  { "name": "Pikmin 3 Deluxe", "img": "pikmin3", "franchise": "Pikmin", "console": "sw1" },
-  { "name": "Pikmin 4", "img": "pikmin4", "franchise": "Pikmin", "console": "sw1" },
-
-  { "name": "Pokémon Home", "img": "pkmhome", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon: Let's Go Pikachu", "img": "pkmnpikachu", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon: Let's Go Eevee", "img": "pkmneevee", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon Sword", "img": "pkmnsword", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon Shield", "img": "pkmnshield", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon Brilliant Diamond", "img": "pkmdmnd", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon Shining Pearl", "img": "pkmperl", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon Legends: Arceus", "img": "pkmnarceus", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon Scarlet", "img": "pkmnscarlet", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon Violet", "img": "pkmnviolet", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon Legends: Z-A", "img": "pkmnza", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon Champions", "img": "pkmchampions", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon Pokopia", "img": "pkmnpokopia", "franchise": "Pokémon", "console": "sw2" },
-  { "name": "Pokémon Mystery Dungeon: Rescue Team DX", "img": "pkmnrescue", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "New Pokémon Snap", "img": "pkmnsnap", "franchise": "Pokémon", "console": "sw1" },
-  { "name": "Pokémon UNITE", "img": "pkmnunite", "franchise": "Pokémon", "console": "sw1" },
-
-  { "name": "Ring Fit Adventure", "img": "ringfit", "franchise": "Fitness", "console": "sw1" },
-  { "name": "Snipperclips", "img": "snipper", "franchise": "Snipperclips", "console": "sw1" },
-
-  { "name": "Splatoon 2", "img": "splatoon2", "franchise": "Splatoon", "console": "sw1" },
-  { "name": "Splatoon 3", "img": "splatoon3", "franchise": "Splatoon", "console": "sw1" },
-
-  { "name": "Super Nintendo Entertainment System", "img": "snes", "franchise": "System", "console": "sw1" },
-  { "name": "Nintendo Entertainment System", "img": "nes", "franchise": "System", "console": "sw1" },
-  { "name": "Nintendo 64", "img": "n64", "franchise": "System", "console": "sw1" },
-  { "name": "Nintendo Game Boy", "img": "gameboy", "franchise": "System", "console": "sw1" },
-  { "name": "Nintendo Game Boy Advance", "img": "gameboyadvanced", "franchise": "System", "console": "sw1" },
-  { "name": "Nintendo Game Cube", "img": "gamecube", "franchise": "System", "console": "sw2" },
-
-  { "name": "Super Smash Bros. Ultimate", "img": "ssbu", "franchise": "Smash Bros", "console": "sw1" },
-  { "name": "Sushi Striker: The Way of the Sushido", "img": "sushistriker", "franchise": "Other", "console": "sw1" },
-
-  { "name": "WarioWare: Get It Together!", "img": "warioware", "franchise": "WarioWare", "console": "sw1" },
-  { "name": "WarioWare: Move It!", "img": "wariowaremoveit", "franchise": "WarioWare", "console": "sw1" },
-
-  { "name": "Xenoblade Chronicles Definitive Edition", "img": "xcd", "franchise": "Xenoblade", "console": "sw1" },
-  { "name": "Xenoblade Chronicles 2", "img": "xc2", "franchise": "Xenoblade", "console": "sw1" },
-  { "name": "Xenoblade Chronicles 3", "img": "xc3", "franchise": "Xenoblade", "console": "sw1" },
-  { "name": "Xenoblade Chronicles X: Definitive Edition", "img": "xcx", "franchise": "Xenoblade", "console": "sw1" },
-
-  { "name": "Yoshi's Crafted World", "img": "yoshicraft", "franchise": "Yoshi", "console": "sw1" },
-
-  { "name": "The Legend of Zelda: Breath of the Wild", "img": "botw", "franchise": "Zelda", "console": "sw1" },
-  { "name": "The Legend of Zelda: Tears of the Kingdom", "img": "totk", "franchise": "Zelda", "console": "sw1" },
-  { "name": "The Legend of Zelda: Echoes of Wisdom", "img": "zeldaechoes", "franchise": "Zelda", "console": "sw1" },
-  { "name": "The Legend of Zelda: Link's Awakening", "img": "linksawake", "franchise": "Zelda", "console": "sw1" },
-  { "name": "The Legend of Zelda: Skyward Sword HD", "img": "skyward", "franchise": "Zelda", "console": "sw1" },
-  { "name": "The Legend of Zelda: Ocarina of Time", "img": "oot", "franchise": "Zelda", "console": "sw2" },
-
-  { "name": "Minecraft", "img": "minecraft", "franchise": "Minecraft", "console": "sw1" },
-  { "name": "Minecraft Dungeons", "img": "minecraftdungeons", "franchise": "Minecraft", "console": "sw1" },
-  { "name": "Minecraft Legends", "img": "minecraftlegends", "franchise": "Minecraft", "console": "sw1" },
-  { "name": "Fortnite", "img": "fortnite", "franchise": "Fortnite", "console": "sw1" },
-  { "name": "Rocket League", "img": "rocketleague", "franchise": "Rocket League", "console": "sw1" },
-  { "name": "Among Us", "img": "amongus", "franchise": "Among Us", "console": "sw1" },
-  { "name": "Overwatch 2", "img": "overwatch2", "franchise": "Overwatch", "console": "sw1" },
-  { "name": "DOOM Eternal", "img": "doometernal", "franchise": "DOOM", "console": "sw1" },
-  { "name": "The Elder Scrolls V: Skyrim", "img": "skyrim", "franchise": "The Elder Scrolls", "console": "sw1" },
-  { "name": "Diablo III: Eternal Collection", "img": "diablo3", "franchise": "Diablo", "console": "sw1" },
-  { "name": "Mortal Kombat 11", "img": "mk11", "franchise": "Mortal Kombat", "console": "sw1" },
-  { "name": "Mortal Kombat 1", "img": "mk1", "franchise": "Mortal Kombat", "console": "sw1" },
-  { "name": "Crash Bandicoot N. Sane Trilogy", "img": "crashnsane", "franchise": "Crash Bandicoot", "console": "sw1" },
-  { "name": "Crash Bandicoot 4: It's About Time", "img": "crash4", "franchise": "Crash Bandicoot", "console": "sw1" },
-
-  { "name": "Resident Evil 4", "img": "re4", "franchise": "Resident Evil", "console": "sw1" },
-  { "name": "Resident Evil 5", "img": "re5", "franchise": "Resident Evil", "console": "sw1" },
-  { "name": "Resident Evil 6", "img": "re6", "franchise": "Resident Evil", "console": "sw1" },
-  { "name": "Resident Evil Revelations", "img": "rerev", "franchise": "Resident Evil", "console": "sw1" },
-  { "name": "Resident Evil Revelations 2", "img": "rerev2", "franchise": "Resident Evil", "console": "sw1" },
-
-  { "name": "Dark Souls Remastered", "img": "darksouls", "franchise": "Dark Souls", "console": "sw1" },
-  { "name": "Dragon Ball FighterZ", "img": "dbfz", "franchise": "Dragon Ball", "console": "sw1" },
-  { "name": "Dragon Ball Xenoverse 2", "img": "dbxv2", "franchise": "Dragon Ball", "console": "sw1" },
-
-  { "name": "Naruto Shippuden: Ultimate Ninja Storm Trilogy", "img": "narutotrilogy", "franchise": "Naruto", "console": "sw1" },
-  { "name": "Naruto Shippuden: Ultimate Ninja Storm 4 Road to Boruto", "img": "naruto4", "franchise": "Naruto", "console": "sw1" },
-  { "name": "One Piece: Pirate Warriors 4", "img": "onepiecepw4", "franchise": "One Piece", "console": "sw1" },
-  { "name": "My Hero One's Justice", "img": "mhoj", "franchise": "My Hero Academia", "console": "sw1" },
-  { "name": "My Hero One's Justice 2", "img": "mhoj2", "franchise": "My Hero Academia", "console": "sw1" },
-  { "name": "Demon Slayer: Kimetsu no Yaiba - The Hinokami Chronicles", "img": "demon-slayer", "franchise": "Demon Slayer", "console": "sw1" },
-  { "name": "Demon Slayer: Kimetsu no Yaiba - The Hinokami Chronicles 2", "img": "demon-slayer2", "franchise": "Demon Slayer", "console": "sw1" },
-  { "name": "HUNTER×HUNTER NEN×IMPACT", "img": "hunterxhunter", "franchise": "HUNTER×HUNTER", "console": "sw1" },
-
-  { "name": "Hollow Knight", "img": "hollowknight", "franchise": "Hollow Knight", "console": "sw1" },
-  { "name": "Hollow Knight: Silksong", "img": "silksong", "franchise": "Hollow Knight", "console": "sw1" },
-
-  { "name": "Cyberpunk 2077", "img": "cyberpunk", "franchise": "Cyberpunk", "console": "sw2" },
-
-
-   { "name": "Persona 3 Portable", "img": "p3p", "franchise": "Persona", "console": "sw1" },
-   { "name": "Persona 3 Reload", "img": "p3r", "franchise": "Persona", "console": "sw2" },
-  { "name": "Persona 4 Golden", "img": "p4g", "franchise": "Persona", "console": "sw1" },
-  { "name": "Persona 5 Royal", "img": "p5r", "franchise": "Persona", "console": "sw1" },
-  { "name": "Persona 5 Strikers", "img": "p5s", "franchise": "Persona", "console": "sw1" },
-
-  { "name": "Monster Hunter Generations Ultimate", "img": "mhgu", "franchise": "Monster Hunter", "console": "sw1" },
-  { "name": "Monster Hunter Rise", "img": "mhrise", "franchise": "Monster Hunter", "console": "sw1" },
-  { "name": "Monster Hunter Stories", "img": "mhstories", "franchise": "Monster Hunter", "console": "sw1" },
-  { "name": "Monster Hunter Stories 2: Wings of Ruin", "img": "mhstories2", "franchise": "Monster Hunter", "console": "sw1" },
-
-  { "name": "Nier Automata: The End of Yorha Edition", "img": "nierauto", "franchise": "Nier", "console": "sw1" },
-  {"name": "Hogwarts Legacy", "img": "hogwarts", "franchise": "Harry Potter", "console": "sw1" },
-
-  { "name": "The Witcher 3: Wild Hunt – Complete Edition", "img": "witcher3", "franchise": "The Witcher", "console": "sw1" },
-  { "name": "Cuphead", "img": "cuphead", "franchise": "Cuphead", "console": "sw1" },
-  { "name": "Octopath Traveler", "img": "octopath", "franchise": "Octopath Traveler", "console": "sw1" },
-  { "name": "Octopath Traveler II", "img": "octopath2", "franchise": "Octopath Traveler", "console": "sw1" },
-  { "name": "Dragon Quest XI S: Echoes of an Elusive Age – Definitive Edition", "img": "dq11s", "franchise": "Dragon Quest", "console": "sw1" },
-  { "name": "Dragon Quest Treasures", "img": "dqtreasures", "franchise": "Dragon Quest", "console": "sw1" }
+  {
+    "name": "Home",
+    "img": "switch",
+    "franchise": "System",
+    "console": "sw1"
+  },
+  {
+    "name": "Home",
+    "img": "switch2",
+    "franchise": "System",
+    "console": "sw2"
+  },
+  {
+    "name": "Advance Wars 1+2 Re-Boot Camp",
+    "img": "advwars",
+    "franchise": "Advance Wars",
+    "console": "sw1"
+  },
+  {
+    "name": "Animal Crossing: New Horizons",
+    "img": "animalcrossing",
+    "franchise": "Animal Crossing",
+    "console": "sw1"
+  },
+  {
+    "name": "Arms",
+    "img": "arms",
+    "franchise": "ARMS",
+    "console": "sw1"
+  },
+  {
+    "name": "Astral Chain",
+    "img": "astral",
+    "franchise": "Astral Chain",
+    "console": "sw1"
+  },
+  {
+    "name": "Bayonetta",
+    "img": "bayonet",
+    "franchise": "Bayonetta",
+    "console": "sw1"
+  },
+  {
+    "name": "Bayonetta 2",
+    "img": "bayonet2",
+    "franchise": "Bayonetta",
+    "console": "sw1"
+  },
+  {
+    "name": "Bayonetta 3",
+    "img": "bayonet3",
+    "franchise": "Bayonetta",
+    "console": "sw1"
+  },
+  {
+    "name": "Bayonetta Origins: Cereza and the Lost Demon",
+    "img": "bayoneto",
+    "franchise": "Bayonetta",
+    "console": "sw1"
+  },
+  {
+    "name": "BOXBOY! + BOXGIRL!",
+    "img": "boxboy",
+    "franchise": "BoxBoy",
+    "console": "sw1"
+  },
+  {
+    "name": "Cadence of Hyrule",
+    "img": "cadencehyrule",
+    "franchise": "Zelda",
+    "console": "sw1"
+  },
+  {
+    "name": "Captain Toad: Treasure Tracker",
+    "img": "captaintoad",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Clubhouse Games: 51 Worldwide Classics",
+    "img": "clubhouse",
+    "franchise": "Other",
+    "console": "sw1"
+  },
+  {
+    "name": "Donkey Kong Country: Tropical Freeze",
+    "img": "donkeykong",
+    "franchise": "Donkey Kong",
+    "console": "sw1"
+  },
+  {
+    "name": "Donkey Kong Country Returns HD",
+    "img": "dkreturns",
+    "franchise": "Donkey Kong",
+    "console": "sw1"
+  },
+  {
+    "name": "Donkey Kong Bananza",
+    "img": "dkbananza",
+    "franchise": "Donkey Kong",
+    "console": "sw2"
+  },
+  {
+    "name": "Dr. Kawashima's Brain Training",
+    "img": "brainlet",
+    "franchise": "Brain Training",
+    "console": "sw1"
+  },
+  {
+    "name": "Fire Emblem Engage",
+    "img": "feengage",
+    "franchise": "Fire Emblem",
+    "console": "sw1"
+  },
+  {
+    "name": "Fire Emblem: Three Houses",
+    "img": "fe3h",
+    "franchise": "Fire Emblem",
+    "console": "sw1"
+  },
+  {
+    "name": "Fire Emblem Warriors",
+    "img": "few",
+    "franchise": "Fire Emblem",
+    "console": "sw1"
+  },
+  {
+    "name": "Fire Emblem Warriors: Three Hopes",
+    "img": "few3h",
+    "franchise": "Fire Emblem",
+    "console": "sw1"
+  },
+  {
+    "name": "Fitness Boxing",
+    "img": "fitbox",
+    "franchise": "Fitness Boxing",
+    "console": "sw1"
+  },
+  {
+    "name": "Fitness Boxing 2: Rhythm & Exercise",
+    "img": "fitbox2",
+    "franchise": "Fitness Boxing",
+    "console": "sw1"
+  },
+  {
+    "name": "Fitness Boxing 3: Your Personal Trainer",
+    "img": "fitbox3",
+    "franchise": "Fitness Boxing",
+    "console": "sw1"
+  },
+  {
+    "name": "Hyrule Warriors: Age of Calamity",
+    "img": "calamity",
+    "franchise": "Zelda",
+    "console": "sw1"
+  },
+  {
+    "name": "Hyrule Warriors: Definitive Edition",
+    "img": "hyrulewar",
+    "franchise": "Zelda",
+    "console": "sw1"
+  },
+  {
+    "name": "Hyrule Warriors: Age of Imprisonment",
+    "img": "hyruleimp",
+    "franchise": "Zelda",
+    "console": "sw2"
+  },
+  {
+    "name": "Kirby and the Forgotten Land",
+    "img": "kirbycar",
+    "franchise": "Kirby",
+    "console": "sw1"
+  },
+  {
+    "name": "Kirby's Dream Buffet",
+    "img": "dreambuffet",
+    "franchise": "Kirby",
+    "console": "sw1"
+  },
+  {
+    "name": "Kirby's Return to Dream Land ",
+    "img": "kirbydreamland",
+    "franchise": "Kirby",
+    "console": "sw1"
+  },
+  {
+    "name": "Kirby Star Allies",
+    "img": "kirbystar",
+    "franchise": "Kirby",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Kirby Clash",
+    "img": "kirbyclash",
+    "franchise": "Kirby",
+    "console": "sw1"
+  },
+  {
+    "name": "Kirby Air Riders",
+    "img": "kirbyair",
+    "franchise": "Kirby",
+    "console": "sw2"
+  },
+  {
+    "name": "Luigi's Mansion 2",
+    "img": "luigiman2",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Luigi's Mansion 3",
+    "img": "luigiman3",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Mario & Luigi: Brothership",
+    "img": "marioluigi",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Mario Kart 8 Deluxe",
+    "img": "mk8d",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Mario Kart World",
+    "img": "mkworld",
+    "franchise": "Mario",
+    "console": "sw2"
+  },
+  {
+    "name": "Mario Party Superstars",
+    "img": "mpartyss",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Mario Strikers Battle League",
+    "img": "mariostrikers",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Mario Tennis Aces",
+    "img": "mariotennis",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "New Super Mario Bros. U Deluxe",
+    "img": "nsmbud",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Paper Mario: The Origami King",
+    "img": "origami",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Paper Mario: The Thousand-Year Door",
+    "img": "pmtyd",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Mario 3D All-Stars",
+    "img": "allstars",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Mario 3D World + Bowser's Fury",
+    "img": "bowserfury",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Mario Bros. Wonder",
+    "img": "mariowonder",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Mario Maker 2",
+    "img": "sm2",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Mario Odyssey",
+    "img": "smo",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Mario Party",
+    "img": "smp",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Mario Party Jamboree",
+    "img": "smpj",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Mario VS Donkey Kong",
+    "img": "mvsdk",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Metroid Dread",
+    "img": "metroiddrd",
+    "franchise": "Metroid",
+    "console": "sw1"
+  },
+  {
+    "name": "Metroid Prime Remastered",
+    "img": "primeremastered",
+    "franchise": "Metroid",
+    "console": "sw1"
+  },
+  {
+    "name": "Miitopia",
+    "img": "miitopia",
+    "franchise": "Mii",
+    "console": "sw1"
+  },
+  {
+    "name": "Nintendo Switch Sports",
+    "img": "switchsports",
+    "franchise": "Sports",
+    "console": "sw1"
+  },
+  {
+    "name": "Part Time UFO",
+    "img": "ptufo",
+    "franchise": "Other",
+    "console": "sw1"
+  },
+  {
+    "name": "Drag x Drive",
+    "img": "dragxdrive",
+    "franchise": "Other",
+    "console": "sw2"
+  },
+  {
+    "name": "Pikmin 1",
+    "img": "pikmin1",
+    "franchise": "Pikmin",
+    "console": "sw1"
+  },
+  {
+    "name": "Pikmin2",
+    "img": "pikmin2",
+    "franchise": "Pikmin",
+    "console": "sw1"
+  },
+  {
+    "name": "Pikmin 3 Deluxe",
+    "img": "pikmin3",
+    "franchise": "Pikmin",
+    "console": "sw1"
+  },
+  {
+    "name": "Pikmin 4",
+    "img": "pikmin4",
+    "franchise": "Pikmin",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Home",
+    "img": "pkmhome",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon: Let's Go Pikachu",
+    "img": "pkmnpikachu",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon: Let's Go Eevee",
+    "img": "pkmneevee",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Sword",
+    "img": "pkmnsword",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Shield",
+    "img": "pkmnshield",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Brilliant Diamond",
+    "img": "pkmdmnd",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Shining Pearl",
+    "img": "pkmperl",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Legends: Arceus",
+    "img": "pkmnarceus",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Scarlet",
+    "img": "pkmnscarlet",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Violet",
+    "img": "pkmnviolet",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Legends: Z-A",
+    "img": "pkmnza",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Champions",
+    "img": "pkmchampions",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon Pokopia",
+    "img": "pkmnpokopia",
+    "franchise": "Pokémon",
+    "console": "sw2"
+  },
+  {
+    "name": "Pokémon Mystery Dungeon: Rescue Team DX",
+    "img": "pkmnrescue",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "New Pokémon Snap",
+    "img": "pkmnsnap",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Pokémon UNITE",
+    "img": "pkmnunite",
+    "franchise": "Pokémon",
+    "console": "sw1"
+  },
+  {
+    "name": "Ring Fit Adventure",
+    "img": "ringfit",
+    "franchise": "Fitness",
+    "console": "sw1"
+  },
+  {
+    "name": "Snipperclips",
+    "img": "snipper",
+    "franchise": "Snipperclips",
+    "console": "sw1"
+  },
+  {
+    "name": "Splatoon 2",
+    "img": "splatoon2",
+    "franchise": "Splatoon",
+    "console": "sw1"
+  },
+  {
+    "name": "Splatoon 3",
+    "img": "splatoon3",
+    "franchise": "Splatoon",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Nintendo Entertainment System",
+    "img": "snes",
+    "franchise": "System",
+    "console": "sw1"
+  },
+  {
+    "name": "Nintendo Entertainment System",
+    "img": "nes",
+    "franchise": "System",
+    "console": "sw1"
+  },
+  {
+    "name": "Nintendo 64",
+    "img": "n64",
+    "franchise": "System",
+    "console": "sw1"
+  },
+  {
+    "name": "Nintendo Game Boy",
+    "img": "gameboy",
+    "franchise": "System",
+    "console": "sw1"
+  },
+  {
+    "name": "Nintendo Game Boy Advance",
+    "img": "gameboyadvanced",
+    "franchise": "System",
+    "console": "sw1"
+  },
+  {
+    "name": "Nintendo Game Cube",
+    "img": "gamecube",
+    "franchise": "System",
+    "console": "sw2"
+  },
+  {
+    "name": "Super Smash Bros. Ultimate",
+    "img": "ssbu",
+    "franchise": "Smash Bros",
+    "console": "sw1"
+  },
+  {
+    "name": "Sushi Striker: The Way of the Sushido",
+    "img": "sushistriker",
+    "franchise": "Other",
+    "console": "sw1"
+  },
+  {
+    "name": "WarioWare: Get It Together!",
+    "img": "warioware",
+    "franchise": "WarioWare",
+    "console": "sw1"
+  },
+  {
+    "name": "WarioWare: Move It!",
+    "img": "wariowaremoveit",
+    "franchise": "WarioWare",
+    "console": "sw1"
+  },
+  {
+    "name": "Xenoblade Chronicles Definitive Edition",
+    "img": "xcd",
+    "franchise": "Xenoblade",
+    "console": "sw1"
+  },
+  {
+    "name": "Xenoblade Chronicles 2",
+    "img": "xc2",
+    "franchise": "Xenoblade",
+    "console": "sw1"
+  },
+  {
+    "name": "Xenoblade Chronicles 3",
+    "img": "xc3",
+    "franchise": "Xenoblade",
+    "console": "sw1"
+  },
+  {
+    "name": "Xenoblade Chronicles X: Definitive Edition",
+    "img": "xcx",
+    "franchise": "Xenoblade",
+    "console": "sw1"
+  },
+  {
+    "name": "Yoshi's Crafted World",
+    "img": "yoshicraft",
+    "franchise": "Yoshi",
+    "console": "sw1"
+  },
+  {
+    "name": "The Legend of Zelda: Breath of the Wild",
+    "img": "botw",
+    "franchise": "Zelda",
+    "console": "sw1"
+  },
+  {
+    "name": "The Legend of Zelda: Tears of the Kingdom",
+    "img": "totk",
+    "franchise": "Zelda",
+    "console": "sw1"
+  },
+  {
+    "name": "The Legend of Zelda: Echoes of Wisdom",
+    "img": "zeldaechoes",
+    "franchise": "Zelda",
+    "console": "sw1"
+  },
+  {
+    "name": "The Legend of Zelda: Link's Awakening",
+    "img": "linksawake",
+    "franchise": "Zelda",
+    "console": "sw1"
+  },
+  {
+    "name": "The Legend of Zelda: Skyward Sword HD",
+    "img": "skyward",
+    "franchise": "Zelda",
+    "console": "sw1"
+  },
+  {
+    "name": "The Legend of Zelda: Ocarina of Time",
+    "img": "oot",
+    "franchise": "Zelda",
+    "console": "sw2"
+  },
+  {
+    "name": "Minecraft",
+    "img": "minecraft",
+    "franchise": "Minecraft",
+    "console": "sw1"
+  },
+  {
+    "name": "Minecraft Dungeons",
+    "img": "minecraftdungeons",
+    "franchise": "Minecraft",
+    "console": "sw1"
+  },
+  {
+    "name": "Minecraft Legends",
+    "img": "minecraftlegends",
+    "franchise": "Minecraft",
+    "console": "sw1"
+  },
+  {
+    "name": "Fortnite",
+    "img": "fortnite",
+    "franchise": "Fortnite",
+    "console": "sw1"
+  },
+  {
+    "name": "Rocket League",
+    "img": "rocketleague",
+    "franchise": "Rocket League",
+    "console": "sw1"
+  },
+  {
+    "name": "Among Us",
+    "img": "amongus",
+    "franchise": "Among Us",
+    "console": "sw1"
+  },
+  {
+    "name": "Overwatch 2",
+    "img": "overwatch2",
+    "franchise": "Overwatch",
+    "console": "sw1"
+  },
+  {
+    "name": "DOOM Eternal",
+    "img": "doometernal",
+    "franchise": "DOOM",
+    "console": "sw1"
+  },
+  {
+    "name": "The Elder Scrolls V: Skyrim",
+    "img": "skyrim",
+    "franchise": "The Elder Scrolls",
+    "console": "sw1"
+  },
+  {
+    "name": "Diablo III: Eternal Collection",
+    "img": "diablo3",
+    "franchise": "Diablo",
+    "console": "sw1"
+  },
+  {
+    "name": "Mortal Kombat 11",
+    "img": "mk11",
+    "franchise": "Mortal Kombat",
+    "console": "sw1"
+  },
+  {
+    "name": "Mortal Kombat 1",
+    "img": "mk1",
+    "franchise": "Mortal Kombat",
+    "console": "sw1"
+  },
+  {
+    "name": "Crash Bandicoot N. Sane Trilogy",
+    "img": "crashnsane",
+    "franchise": "Crash Bandicoot",
+    "console": "sw1"
+  },
+  {
+    "name": "Crash Bandicoot 4: It's About Time",
+    "img": "crash4",
+    "franchise": "Crash Bandicoot",
+    "console": "sw1"
+  },
+  {
+    "name": "Resident Evil 4",
+    "img": "re4",
+    "franchise": "Resident Evil",
+    "console": "sw1"
+  },
+  {
+    "name": "Resident Evil 5",
+    "img": "re5",
+    "franchise": "Resident Evil",
+    "console": "sw1"
+  },
+  {
+    "name": "Resident Evil 6",
+    "img": "re6",
+    "franchise": "Resident Evil",
+    "console": "sw1"
+  },
+  {
+    "name": "Resident Evil Revelations",
+    "img": "rerev",
+    "franchise": "Resident Evil",
+    "console": "sw1"
+  },
+  {
+    "name": "Resident Evil Revelations 2",
+    "img": "rerev2",
+    "franchise": "Resident Evil",
+    "console": "sw1"
+  },
+  {
+    "name": "Dark Souls Remastered",
+    "img": "darksouls",
+    "franchise": "Dark Souls",
+    "console": "sw1"
+  },
+  {
+    "name": "Dragon Ball FighterZ",
+    "img": "dbfz",
+    "franchise": "Dragon Ball",
+    "console": "sw1"
+  },
+  {
+    "name": "Dragon Ball Xenoverse 2",
+    "img": "dbxv2",
+    "franchise": "Dragon Ball",
+    "console": "sw1"
+  },
+  {
+    "name": "Naruto Shippuden: Ultimate Ninja Storm Trilogy",
+    "img": "narutotrilogy",
+    "franchise": "Naruto",
+    "console": "sw1"
+  },
+  {
+    "name": "Naruto Shippuden: Ultimate Ninja Storm 4 Road to Boruto",
+    "img": "naruto4",
+    "franchise": "Naruto",
+    "console": "sw1"
+  },
+  {
+    "name": "One Piece: Pirate Warriors 4",
+    "img": "onepiecepw4",
+    "franchise": "One Piece",
+    "console": "sw1"
+  },
+  {
+    "name": "My Hero One's Justice",
+    "img": "mhoj",
+    "franchise": "My Hero Academia",
+    "console": "sw1"
+  },
+  {
+    "name": "My Hero One's Justice 2",
+    "img": "mhoj2",
+    "franchise": "My Hero Academia",
+    "console": "sw1"
+  },
+  {
+    "name": "Demon Slayer: Kimetsu no Yaiba - The Hinokami Chronicles",
+    "img": "demon-slayer",
+    "franchise": "Demon Slayer",
+    "console": "sw1"
+  },
+  {
+    "name": "Demon Slayer: Kimetsu no Yaiba - The Hinokami Chronicles 2",
+    "img": "demon-slayer2",
+    "franchise": "Demon Slayer",
+    "console": "sw1"
+  },
+  {
+    "name": "HUNTER×HUNTER NEN×IMPACT",
+    "img": "hunterxhunter",
+    "franchise": "HUNTER×HUNTER",
+    "console": "sw1"
+  },
+  {
+    "name": "Hollow Knight",
+    "img": "hollowknight",
+    "franchise": "Hollow Knight",
+    "console": "sw1"
+  },
+  {
+    "name": "Hollow Knight: Silksong",
+    "img": "silksong",
+    "franchise": "Hollow Knight",
+    "console": "sw1"
+  },
+  {
+    "name": "Cyberpunk 2077",
+    "img": "cyberpunk",
+    "franchise": "Cyberpunk",
+    "console": "sw2"
+  },
+  {
+    "name": "Persona 3 Portable",
+    "img": "p3p",
+    "franchise": "Persona",
+    "console": "sw1"
+  },
+  {
+    "name": "Persona 3 Reload",
+    "img": "p3r",
+    "franchise": "Persona",
+    "console": "sw2"
+  },
+  {
+    "name": "Persona 4 Golden",
+    "img": "p4g",
+    "franchise": "Persona",
+    "console": "sw1"
+  },
+  {
+    "name": "Persona 5 Royal",
+    "img": "p5r",
+    "franchise": "Persona",
+    "console": "sw1"
+  },
+  {
+    "name": "Persona 5 Strikers",
+    "img": "p5s",
+    "franchise": "Persona",
+    "console": "sw1"
+  },
+  {
+    "name": "Monster Hunter Generations Ultimate",
+    "img": "mhgu",
+    "franchise": "Monster Hunter",
+    "console": "sw1"
+  },
+  {
+    "name": "Monster Hunter Rise",
+    "img": "mhrise",
+    "franchise": "Monster Hunter",
+    "console": "sw1"
+  },
+  {
+    "name": "Monster Hunter Stories",
+    "img": "mhstories",
+    "franchise": "Monster Hunter",
+    "console": "sw1"
+  },
+  {
+    "name": "Monster Hunter Stories 2: Wings of Ruin",
+    "img": "mhstories2",
+    "franchise": "Monster Hunter",
+    "console": "sw1"
+  },
+  {
+    "name": "Nier Automata: The End of Yorha Edition",
+    "img": "nierauto",
+    "franchise": "Nier",
+    "console": "sw1"
+  },
+  {
+    "name": "Hogwarts Legacy",
+    "img": "hogwarts",
+    "franchise": "Harry Potter",
+    "console": "sw1"
+  },
+  {
+    "name": "The Witcher 3: Wild Hunt – Complete Edition",
+    "img": "witcher3",
+    "franchise": "The Witcher",
+    "console": "sw1"
+  },
+  {
+    "name": "Cuphead",
+    "img": "cuphead",
+    "franchise": "Cuphead",
+    "console": "sw1"
+  },
+  {
+    "name": "Octopath Traveler",
+    "img": "octopath",
+    "franchise": "Octopath Traveler",
+    "console": "sw1"
+  },
+  {
+    "name": "Octopath Traveler II",
+    "img": "octopath2",
+    "franchise": "Octopath Traveler",
+    "console": "sw1"
+  },
+  {
+    "name": "Dragon Quest XI S: Echoes of an Elusive Age – Definitive Edition",
+    "img": "dq11s",
+    "franchise": "Dragon Quest",
+    "console": "sw1"
+  },
+  {
+    "name": "Dragon Quest Treasures",
+    "img": "dqtreasures",
+    "franchise": "Dragon Quest",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Mario Galaxy",
+    "img": "smg",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Super Mario Galaxy 2",
+    "img": "smg2",
+    "franchise": "Mario",
+    "console": "sw1"
+  },
+  {
+    "name": "Metroid Prime 4: Beyond",
+    "img": "metroidprime4",
+    "franchise": "Metroid",
+    "console": "sw1"
+  },
+  {
+    "name": "Mario Tennis Fever",
+    "img": "mariotennisfever",
+    "franchise": "Mario",
+    "console": "sw2"
+  },
+  {
+    "name": "Yoshi and the Mysterious Book",
+    "img": "yoshimysterious",
+    "franchise": "Yoshi",
+    "console": "sw2"
+  },
+  {
+    "name": "Star Fox",
+    "img": "starfox",
+    "franchise": "Star Fox",
+    "console": "sw2"
+  },
+  {
+    "name": "Splatoon Raiders",
+    "img": "splatoonraiders",
+    "franchise": "Splatoon",
+    "console": "sw2"
+  },
+  {
+    "name": "Fire Emblem: Fortune's Weave",
+    "img": "fefortunesweave",
+    "franchise": "Fire Emblem",
+    "console": "sw2"
+  },
+  {
+    "name": "Nintendo Switch Sports Resort",
+    "img": "switchsportsresort",
+    "franchise": "Sports",
+    "console": "sw2"
+  },
+  {
+    "name": "Tomodachi Life: Living the Dream",
+    "img": "tomodachi",
+    "franchise": "Mii",
+    "console": "sw1"
+  },
+  {
+    "name": "Rhythm Heaven Groove",
+    "img": "rhythmheaven",
+    "franchise": "Rhythm Heaven",
+    "console": "sw1"
+  }
 ]

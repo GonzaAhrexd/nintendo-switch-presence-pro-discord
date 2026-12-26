@@ -56,7 +56,7 @@ impl Presence {
         Ok(self.0.set_activity(
             Activity::new().details(details).state(state).assets(
                 Assets::new()
-                    .large_image(IMG_URL.to_owned() + img + ".png?v=3")
+                    .large_image(IMG_URL.to_owned() + img + ".png")
                     .large_text(details),
             ),
         )?)
