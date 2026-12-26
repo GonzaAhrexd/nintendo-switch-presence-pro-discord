@@ -1,10 +1,18 @@
 use serde::{Deserialize, Serialize};
 use std::{fs, path::PathBuf};
 
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Default)]
+pub enum System {
+    Switch1,
+    #[default]
+    Switch2,
+}
+
 #[derive(Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct Store {
     pub favorites: Vec<String>,
+    pub system: System,
 }
 
 fn path() -> PathBuf {

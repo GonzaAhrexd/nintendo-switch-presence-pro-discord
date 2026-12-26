@@ -3,6 +3,7 @@ use crate::features::games::Game;
 use crate::root::Root;
 use crate::shared::components::input::Input;
 use crate::shared::components::select::Select;
+use crate::shared::store::System;
 use gpui::{prelude::*, *};
 
 const GRID_GAP: f32 = 16.0;
@@ -25,8 +26,10 @@ impl Root {
         if !self.sort_asc {
             games.reverse();
         }
+        let show_switch_2_games = self.store.system == System::Switch2;
         let games = games.into_iter().filter(|game| {
-            game.name.to_lowercase().contains(&query)
+            (show_switch_2_games || game.console != "sw2")
+                && game.name.to_lowercase().contains(&query)
                 && franchise
                     .as_deref()
                     .is_none_or(|name| game.franchise == name)

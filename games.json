@@ -1,5 +1,6 @@
 [
   { "name": "Home", "img": "switch", "franchise": "System", "console": "sw1" },
+  { "name": "Home", "img": "switch2", "franchise": "System", "console": "sw2" },
 
   { "name": "Advance Wars 1+2 Re-Boot Camp", "img": "advwars", "franchise": "Advance Wars", "console": "sw1" },
   { "name": "Animal Crossing: New Horizons", "img": "animalcrossing", "franchise": "Animal Crossing", "console": "sw1" },

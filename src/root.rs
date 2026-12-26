@@ -2,7 +2,7 @@ use crate::features::games::{self, Game};
 use crate::features::presence::Presence;
 use crate::shared::components::input::InputState;
 use crate::shared::components::select::SelectState;
-use crate::shared::store::Store;
+use crate::shared::store::{Store, System};
 use gpui::{prelude::*, *};
 use std::collections::BTreeSet;
 
@@ -18,9 +18,17 @@ pub struct Root {
 
 impl Root {
     pub fn new(cx: &mut Context<Self>) -> Self {
-        let mut presence = Presence::connect().ok();
+        let store = Store::load();
+        let mut presence = Presence::connect_home(store.system);
         if let Some(p) = &mut presence {
-            let _ = p.set("Home", "Idle", "switch");
+            let _ = p.set(
+                "Home",
+                "Idle",
+                match store.system {
+                    System::Switch1 => "switch1",
+                    System::Switch2 => "switch2",
+                },
+            );
         }
 
         let search_input = cx.new(|cx| InputState::new("Search game...", cx));
@@ -91,6 +99,7 @@ impl Render for Root {
                     cx,
                 )
                 .into_any_element(),
+            2 => self.settings(cx).into_any_element(),
             _ => div()
                 .p_6()
                 .child(format!("Tab activa: {}", labels[self.tab]))
